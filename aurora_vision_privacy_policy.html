@@ -1,54 +1,121 @@
-﻿<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset='UTF-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Aurora Vision</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
-        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
-        h2 { color: #34495e; margin-top: 30px; }
-        h3 { color: #7f8c8d; margin-top: 20px; }
-        ul { margin-left: 20px; }
-        li { margin: 8px 0; }
-        .last-updated { color: #7f8c8d; font-style: italic; margin-bottom: 30px; }
-        .contact { background: #ecf0f1; padding: 20px; border-radius: 5px; margin-top: 30px; }
-        a { color: #3498db; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .last-updated {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .contact {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <div class='container'>
+    <div class="container">
         <h1>Privacy Policy for Aurora Vision</h1>
-        <p class='last-updated'>Last updated: November 13, 2025</p>
+        <p class="last-updated">Last updated: December 11, 2026</p>
+
         <h2>Introduction</h2>
-        <p>Aurora Vision ('we', 'our', or 'us') is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application Aurora Vision (the 'App').</p>
-        <p>By using the App, you agree to the collection and use of information in accordance with this policy.</p>
+        <p>
+            Aurora Vision ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application Aurora Vision (the "App").
+        </p>
+        <p>
+            By using the App, you agree to the collection and use of information in accordance with this policy.
+        </p>
+
         <h2>Information We Collect</h2>
+
         <h3>1. Location Data</h3>
-        <p>Aurora Vision uses your device's GPS location to provide personalized Northern Lights forecasts and recommendations:</p>
+        <p>
+            Aurora Vision asks for your device location ("while using the app") to show the aurora forecast, cloud cover and weather for where you are, to suggest nearby viewing spots and to choose which regional notifications you receive. The App works without location, but then it can only show general, non-local information. You can withdraw the permission at any time in your device settings.
+        </p>
+        <p>
+            The App does not track your location continuously. It reads your location when you open it. If you allow background app refresh, it may also use your last known location when the operating system runs a periodic background update or when a notification arrives, to check local cloud cover.
+        </p>
+        <p><strong>Where your location is sent:</strong></p>
         <ul>
-            <li><strong>Real-time location:</strong> Used to find the best viewing spots near you</li>
-            <li><strong>Background location (optional):</strong> If you enable notifications, we monitor aurora conditions in your area (within 25km radius)</li>
-            <li><strong>Location permissions:</strong> You can revoke location access at any time through your device settings</li>
+            <li><strong>AuroraVision API (api.auroravision.is, operated on Cloudflare):</strong> Your coordinates are sent with forecast and weather requests. The API rounds them to about 11 km before requesting data from its sources (MET Norway, NOAA, the Icelandic Met Office and DMI) and before caching responses. The API does not save your location in a database. Cloudflare processes these requests on our behalf and may keep request logs for a limited time for operation and security.</li>
+            <li><strong>MET Norway (api.met.no), directly:</strong> If the AuroraVision API is unavailable, the App may request weather data directly from MET Norway, and your coordinates are sent with that request.</li>
+            <li><strong>Sunrise and sunset times:</strong> Your coordinates are sent to our server (Google Firebase) to calculate sun and moon times. To reuse results, we store them under an approximate location (about 1 km) with no user identifier. If our server is unavailable, the App asks sunrisesunset.io directly.</li>
+            <li><strong>Nearby sightings:</strong> When the App shows aurora sightings near you, your coordinates are sent to our server to find nearby reports. They are not stored for this purpose.</li>
+            <li><strong>Notifications:</strong> The App uses your location to work out your notification region (for example "Iceland – North" or "Norway"). Only that region is stored with your push token (Google Firebase Cloud Messaging or Huawei Push Kit) and used to subscribe you to regional notification topics. Your coordinates are not stored for notifications.</li>
         </ul>
-        <p><em>Your location data is processed locally on your device and is never stored on our servers or shared with third parties.</em></p>
+        <p>
+            <strong>"I See Aurora" sighting reports (only if you submit one):</strong> When you report a sighting, we store your exact location, the time, your description, any photo you add and a random app identifier on our servers. The place name is looked up with OpenStreetMap Nominatim. <strong>Your sighting, including its location on the map, is shown to other users.</strong> Sighting reports and their photos, including photos from rejected or incomplete reports, are deleted automatically after 7 days (checked hourly).
+        </p>
+        <p>
+            <strong>Analytics:</strong> Google Analytics for Firebase (and Huawei Analytics on Huawei devices) receive your general region (for example "Iceland"), not your coordinates.
+        </p>
+
         <h3>2. Usage Data</h3>
-        <p>We collect anonymous usage statistics to improve the App:</p>
+        <p>
+            We collect anonymous usage statistics to improve the App:
+        </p>
         <ul>
             <li>App features used (which screens you visit)</li>
             <li>Crash reports and error logs</li>
             <li>Device information (OS version, device model)</li>
             <li>App performance metrics</li>
         </ul>
+
         <h3>3. User Preferences</h3>
-        <p>We store your settings locally on your device:</p>
+        <p>
+            We store your settings locally on your device:
+        </p>
         <ul>
             <li>Language preference (Icelandic/English)</li>
             <li>Notification settings and KP threshold</li>
-            <li>Premium subscription status (if applicable)</li>
         </ul>
+
         <h2>How We Use Your Information</h2>
         <p>We use the collected information for the following purposes:</p>
         <ul>
@@ -58,47 +125,297 @@
             <li><strong>App improvement:</strong> Analyze usage patterns to enhance features and fix bugs</li>
             <li><strong>Customer support:</strong> Respond to your inquiries and technical issues</li>
         </ul>
+
         <h2>Third-Party Data Sources</h2>
         <p>Aurora Vision retrieves weather and aurora data from the following trusted sources:</p>
         <ul>
-            <li><strong>NOAA:</strong> Ovation aurora model, KP index, geomagnetic forecasts</li>
-            <li><strong>Veðurstofa Íslands:</strong> Cloud cover from weather stations</li>
-            <li><strong>Open-Meteo:</strong> Backup weather data</li>
+            <li><strong>NOAA (National Oceanic and Atmospheric Administration):</strong> Ovation aurora model, KP index, geomagnetic forecasts</li>
+            <li><strong>Veðurstofa Íslands (Icelandic Met Office):</strong> Cloud cover from weather stations</li>
+            <li><strong>MET Norway (Norwegian Meteorological Institute):</strong> Weather and cloud forecasts (temperature, wind, cloud cover), retrieved through the AuroraVision API for your location. Data from MET Norway, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="https://api.met.no/doc/License">terms</a>).</li>
         </ul>
-        <p><em>We do not share your personal data with these services. The App simply retrieves publicly available forecast data.</em></p>
+        <p>
+            <em>These sources receive approximate coordinates when forecasts are requested for your location, as described in "Location Data". They do not receive your name, email or account information.</em>
+        </p>
+
         <h2>Third-Party Services</h2>
-        <h3>Google AdMob (Advertising)</h3>
-        <p>Aurora Vision displays advertisements through Google AdMob. AdMob may collect device identifiers, IP address, and ad interaction data.</p>
-        <p>You can opt out by: Settings  Google  Ads  Opt out of Ads Personalization, or upgrade to Premium.</p>
-        <h3>Google Firebase</h3>
-        <p>We use Firebase for analytics and crash reporting. Firebase may collect anonymous usage analytics, crash logs, and device information.</p>
+
+        <h3>Partner Links (Tours)</h3>
+        <p>
+            The App does not contain an advertising SDK and does not show personalized ads. It shows links to tour partners (for example Viator). If you tap one, the partner's website opens and that partner's privacy policy applies. We count how often these links are shown and tapped in our analytics, without your coordinates.
+        </p>
+
+        <h3>Google Firebase (Analytics & Crash Reporting)</h3>
+        <p>
+            We use Firebase to monitor app performance and crashes. Firebase may collect:
+        </p>
+        <ul>
+            <li>Usage analytics (screens and features used, your general region)</li>
+            <li>Crash logs and stack traces (Firebase Crashlytics)</li>
+            <li>Device information (model, operating system, app version)</li>
+            <li>An app instance identifier and, on Android, the device advertising ID, which Google Analytics for Firebase may collect. You can reset or delete the advertising ID in your device settings.</li>
+            <li>An anonymous Firebase sign-in identifier, used to protect our servers from misuse</li>
+        </ul>
+        <p>
+            On iOS, analytics collection is turned on only if you allow tracking when the App asks (App Tracking Transparency). On Huawei devices, Huawei Analytics is used.
+        </p>
+        <p>
+            Learn more: <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy</a>
+        </p>
+
         <h2>Data Storage and Security</h2>
         <ul>
-            <li><strong>Local storage:</strong> All preferences stored locally on your device</li>
-            <li><strong>No cloud storage:</strong> We do not store your personal data on remote servers</li>
-            <li><strong>Encryption:</strong> Data transmitted uses HTTPS encryption</li>
+            <li><strong>Local storage:</strong> Your preferences and settings are stored locally on your device</li>
+            <li><strong>Server storage:</strong> On our servers (Google Firebase) we store only your push token with your notification region and language, sighting reports you choose to submit, and sun/moon times cached by approximate location without a user identifier (see "Location Data")</li>
+            <li><strong>Encryption:</strong> Data sent to the AuroraVision API and third-party services uses HTTPS encryption</li>
+            <li><strong>Permissions:</strong> We only request necessary permissions (location, notifications)</li>
         </ul>
+
         <h2>Your Privacy Rights</h2>
         <p>You have the right to:</p>
         <ul>
-            <li><strong>Access:</strong> View what data the App stores</li>
+            <li><strong>Access:</strong> View what data the App stores (Settings → About)</li>
             <li><strong>Delete:</strong> Clear all local data by uninstalling the App</li>
             <li><strong>Revoke permissions:</strong> Disable location or notifications in device settings</li>
-            <li><strong>Opt out of ads:</strong> Disable personalized ads or upgrade to Premium</li>
+            <li><strong>Advertising ID (Android):</strong> Reset or delete it in your device settings</li>
         </ul>
+
         <h2>Children's Privacy</h2>
-        <p>Aurora Vision does not knowingly collect personal information from children under 13.</p>
+        <p>
+            Aurora Vision does not knowingly collect personal information from children under 13. The App is designed for general audiences interested in Northern Lights forecasting.
+        </p>
+
         <h2>Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Check the 'Last updated' date above.</p>
+        <p>
+            We may update this Privacy Policy from time to time. We will notify you of any changes by:
+        </p>
+        <ul>
+            <li>Posting the new Privacy Policy on this page</li>
+            <li>Updating the "Last updated" date</li>
+            <li>In-app notification (for significant changes)</li>
+        </ul>
+        <p>
+            You are advised to review this Privacy Policy periodically for any changes.
+        </p>
+
+        <h2>Data Retention</h2>
+        <p>
+            Most data is stored locally on your device:
+        </p>
+        <ul>
+            <li>Local data is retained until you uninstall the App</li>
+            <li>Sighting reports and their photos are deleted automatically after 7 days</li>
+            <li>Clearing app data will delete all stored preferences</li>
+            <li>Anonymous analytics are retained by Google for up to 14 months</li>
+        </ul>
+
+        <h2>International Users</h2>
+        <p>
+            Aurora Vision is designed for use in Iceland but can be used worldwide. Weather data sources are optimized for Icelandic locations. By using the App from outside Iceland, you consent to your data being processed as described in this policy.
+        </p>
+
+        <h2>Legal Basis for Processing (GDPR)</h2>
+        <p>If you are in the European Economic Area (EEA), our legal basis for processing your information is:</p>
+        <ul>
+            <li><strong>Consent:</strong> You provide consent when enabling location services and notifications</li>
+            <li><strong>Legitimate interests:</strong> Improving app performance and providing forecasts</li>
+            <li><strong>Contractual necessity:</strong> Providing the services you request (aurora forecasts)</li>
+        </ul>
+
+
+        <h2>🇨🇳 中国用户信息 (Information for Chinese Users / 中国用户须知)</h2>
+        
+        <h3>数据收集 (Data Collection / 数据收集)</h3>
+        <p>
+            <strong>Aurora Vision collects the following information:</strong><br>
+            Aurora Vision 收集以下信息：
+        </p>
+        <ul>
+            <li><strong>Location data (GPS, only while you use the app):</strong> Used to show the forecast, cloud cover and viewing spots near you and to choose your notification region. Your coordinates are sent to the AuroraVision API, which rounds them to about 11 km before requesting weather and aurora data. For notifications only your region is stored, not your coordinates. See "Location Data" above for details.<br>
+                位置数据（GPS，仅在您使用应用时）：用于显示您附近的预报、云量和观测地点，并确定您的通知区域。您的坐标会发送到 AuroraVision API，API 会先将其取整到约 11 公里，再请求天气和极光数据。通知仅保存您的区域，不保存坐标。详情请参阅上文"位置数据"部分。</li>
+            <li><strong>"I See Aurora" sighting reports (only if you submit one):</strong> Your exact location, time, description and any photo are stored on our servers and shown to other users. Sighting reports and their photos, including photos from rejected or incomplete reports, are deleted automatically after 7 days (checked hourly).<br>
+                "I See Aurora"观测报告（仅在您提交时）：您的精确位置、时间、描述和照片会存储在我们的服务器上并向其他用户显示。观测报告及其照片（包括被拒绝或未完成报告中的照片）会在 7 天后自动删除（每小时检查一次）。</li>
+            <li><strong>Device information:</strong> Model, OS version, app version for troubleshooting.<br>
+                设备信息：型号、操作系统版本、应用版本，用于故障排除。</li>
+            <li><strong>Anonymous usage analytics:</strong> Which screens you visit, how often you use the app.<br>
+                匿名使用分析：您访问哪些屏幕、使用应用的频率。</li>
+            <li><strong>Advertising ID (Android only):</strong> May be collected by Google Analytics for Firebase. The App shows no personalized ads.<br>
+                广告 ID（仅限 Android）：可能由 Google Analytics for Firebase 收集。本应用不显示个性化广告。</li>
+        </ul>
+
+        <h3>数据存储位置 (Data Storage Location / 数据存储位置)</h3>
+        <p>
+            <strong>Where your data is stored:</strong><br>
+            您的数据存储位置：
+        </p>
+        <ul>
+            <li><strong>Local storage:</strong> Your preferences and settings are stored on your device.<br>
+                本地存储：您的偏好设置存储在您的设备上。</li>
+            <li><strong>Server storage:</strong> Your push notification token with your notification region and language (Google Firebase, or Huawei Push Kit on Huawei devices), and sighting reports you submit (deleted after 7 days), are stored on Google Firebase servers. Forecast requests are processed by the AuroraVision API on Cloudflare.<br>
+                服务器存储：您的推送通知令牌及通知区域和语言（Google Firebase，华为设备上为华为推送服务），以及您提交的观测报告（7 天后删除）存储在 Google Firebase 服务器上。预报请求由 Cloudflare 上的 AuroraVision API 处理。</li>
+            <li><strong>Analytics data:</strong> Anonymous usage statistics are sent to Google Firebase servers located in the United States.<br>
+                分析数据：匿名使用统计信息发送到位于美国的 Google Firebase 服务器。</li>
+        </ul>
+        <p style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107;">
+            <strong>⚠️ Important for Chinese users:</strong> User data is NOT stored on servers in mainland China. Analytics data is processed by Google in the United States.<br>
+            <strong>⚠️ 对中国用户重要提示：</strong>用户数据不会存储在中国大陆的服务器上。分析数据由位于美国的 Google 处理。
+        </p>
+
+        <h3>第三方数据共享 (Third-Party Sharing / 第三方数据共享)</h3>
+        <p>
+            <strong>Who has access to your data:</strong><br>
+            谁可以访问您的数据：
+        </p>
+        <ul>
+            <li><strong>Google Firebase:</strong> Anonymous analytics (app usage, crashes). No personal identification.<br>
+                Google Firebase：匿名分析（应用使用、崩溃）。无个人身份信息。</li>
+            <li><strong>Tour partners (e.g. Viator):</strong> Only if you tap a partner link, which opens their website.<br>
+                旅游合作伙伴（例如 Viator）：仅在您点击合作伙伴链接并打开其网站时。</li>
+            <li><strong>Weather and aurora data providers:</strong> Receive only approximate coordinates (about 11 km) via the AuroraVision API, or your coordinates directly from MET Norway if the API is unavailable. They do not receive your name, email or account information.<br>
+                天气和极光数据提供方：通过 AuroraVision API 仅接收近似坐标（约 11 公里）；如 API 不可用，MET Norway 会直接收到您的坐标。他们不会收到您的姓名、电子邮件或账户信息。</li>
+            <li><strong>Other users:</strong> See sighting reports you choose to submit, including their location, for 7 days.<br>
+                其他用户：可在 7 天内看到您选择提交的观测报告，包括其位置。</li>
+            <li><strong>We do not sell your location.</strong><br>
+                我们不会出售您的位置信息。</li>
+        </ul>
+        <p>
+            You can reset or delete the advertising ID in your device settings.<br>
+            您可以在设备设置中重置或删除广告 ID。
+        </p>
+
+        <h3>用户权利 (User Rights / 用户权利)</h3>
+        <p>
+            <strong>Your rights under PIPL (Personal Information Protection Law):</strong><br>
+            您在《个人信息保护法》下的权利：
+        </p>
+        <ul>
+            <li><strong>Right to Access (访问权):</strong> You can view what data is stored locally in Settings → About.<br>
+                您可以在"设置"→"关于"中查看本地存储的数据。</li>
+            <li><strong>Right to Delete (删除权):</strong> Uninstall the app to permanently delete all local data.<br>
+                卸载应用以永久删除所有本地数据。</li>
+            <li><strong>Right to Withdraw Consent (撤回同意权):</strong> Disable location permissions in device settings anytime.<br>
+                随时在设备设置中禁用位置权限。</li>
+            <li><strong>Right to Opt-Out (退出权):</strong> Reset or delete the advertising ID in device settings.<br>
+                在设备设置中重置或删除广告 ID。</li>
+            <li><strong>Right to Complaint (投诉权):</strong> Contact us at support@auroravision.is for privacy concerns.<br>
+                如有隐私问题，请通过 support@auroravision.is 联系我们。</li>
+        </ul>
+
+        <h3>数据保留期 (Data Retention / 数据保留期)</h3>
+        <p>
+            <strong>How long we keep your data:</strong><br>
+            我们保留您的数据多长时间：
+        </p>
+        <ul>
+            <li><strong>Local data:</strong> Retained until you uninstall the app or clear app data.<br>
+                本地数据：保留至您卸载应用或清除应用数据。</li>
+            <li><strong>Sighting reports and photos:</strong> Deleted automatically after 7 days (checked hourly).<br>
+                观测报告及照片：7 天后自动删除（每小时检查一次）。</li>
+            <li><strong>Analytics data:</strong> Google Firebase retains anonymous analytics for up to 14 months.<br>
+                分析数据：Google Firebase 保留匿名分析数据最多 14 个月。</li>
+        </ul>
+
+        <h3>未成年人保护 (Protection of Minors / 未成年人保护)</h3>
+        <p>
+            <strong>Children under 14 years old:</strong><br>
+            14 岁以下儿童：
+        </p>
+        <ul>
+            <li>Aurora Vision does not knowingly collect personal information from children under 14.<br>
+                Aurora Vision 不会有意收集 14 岁以下儿童的个人信息。</li>
+            <li>The app is designed for general audiences and contains only scientific/educational content about Northern Lights.<br>
+                该应用面向普通受众，仅包含有关北极光的科学/教育内容。</li>
+            <li>If you believe a child under 14 has provided personal information, contact us immediately at support@auroravision.is<br>
+                如果您认为 14 岁以下的儿童提供了个人信息，请立即通过 support@auroravision.is 联系我们。</li>
+        </ul>
+
+        <h3>跨境数据传输 (Cross-Border Data Transfer / 跨境数据传输)</h3>
+        <p style="background: #e3f2fd; padding: 15px; border-radius: 5px; border-left: 4px solid #2196F3;">
+            <strong>📮 Data Transfer Notice:</strong><br>
+            数据传输通知：
+        </p>
+        <p>
+            By using Aurora Vision, you acknowledge and consent that analytics data, push tokens and sighting reports may be transferred to and stored on servers operated by Google (United States), and forecast requests are processed by Cloudflare for the purposes described in this privacy policy. This data transfer is necessary to provide app functionality and analytics.
+        </p>
+        <p>
+            使用 Aurora Vision 即表示您确认并同意，分析数据、推送令牌和观测报告可能会传输到并存储在 Google（美国）运营的服务器上，预报请求由 Cloudflare 处理，用于本隐私政策中描述的目的。此数据传输对于提供应用功能和分析是必要的。
+        </p>
+        <ul>
+            <li><strong>Data transferred:</strong> Usage analytics, crash reports, push tokens with region, sighting reports you submit<br>
+                传输的数据：使用分析、崩溃报告、带区域的推送令牌、您提交的观测报告</li>
+            <li><strong>Recipient:</strong> Google LLC (United States)<br>
+                接收方：Google LLC（美国）</li>
+            <li><strong>Purpose:</strong> App performance improvement, error tracking, notifications, sighting map<br>
+                目的：应用性能改进、错误跟踪、通知、观测地图</li>
+            <li><strong>Protection measures:</strong> Data is encrypted during transmission (HTTPS/TLS)<br>
+                保护措施：数据在传输过程中加密（HTTPS/TLS）</li>
+        </ul>
+
+        <h3>安全措施 (Security Measures / 安全措施)</h3>
+        <p>
+            <strong>How we protect your data:</strong><br>
+            我们如何保护您的数据：
+        </p>
+        <ul>
+            <li><strong>Encryption:</strong> All network communication uses HTTPS/TLS encryption.<br>
+                加密：所有网络通信均使用 HTTPS/TLS 加密。</li>
+            <li><strong>Server access:</strong> Access to data on our servers is restricted to the app's backend services.<br>
+                服务器访问：我们服务器上的数据仅限应用的后端服务访问。</li>
+            <li><strong>Minimal permissions:</strong> We only request necessary permissions (location, notifications).<br>
+                最小权限：我们只请求必要的权限（位置、通知）。</li>
+            <li><strong>Open source:</strong> Our code is publicly available for security review at github.com/savargeir-byte/Nor-uljos<br>
+                开源：我们的代码可在 github.com/savargeir-byte/Nor-uljos 公开获取以进行安全审查。</li>
+        </ul>
+
+        <h3>适用法律 (Applicable Law / 适用法律)</h3>
+        <p>
+            <strong>Legal compliance:</strong><br>
+            法律合规：
+        </p>
+        <ul>
+            <li><strong>Iceland:</strong> Complies with Icelandic data protection laws<br>
+                冰岛：符合冰岛数据保护法</li>
+            <li><strong>European Union:</strong> GDPR compliant for EEA users<br>
+                欧盟：符合 EEA 用户的 GDPR 要求</li>
+            <li><strong>China:</strong> Acknowledges PIPL requirements for Chinese users<br>
+                中国：承认对中国用户的《个人信息保护法》要求</li>
+        </ul>
+        <p>
+            If Chinese law requires disclosure of user data to government authorities, we may be required to comply. We keep only the limited server data described in this policy.
+        </p>
+        <p>
+            如果中国法律要求向政府机构披露用户数据，我们可能需要遵守。我们仅保留本政策所述的有限服务器数据。
+        </p>
+
+        <p style="background: #f0f0f0; padding: 15px; border-radius: 5px; margin-top: 20px; text-align: center;">
+            <strong>🌌 Aurora Vision - 您的北极光伴侣</strong><br>
+            <em>专为冰岛北极光观测设计 | Designed for Aurora Viewing in Iceland</em><br>
+            <em>❄️ Made with care in Iceland | 用心制作于冰岛</em>
+        </p>
+
+        <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+
         <h2>Contact Us</h2>
-        <div class='contact'>
-            <p>If you have questions about this Privacy Policy, contact us:</p>
+        <div class="contact">
+            <p>If you have any questions or concerns about this Privacy Policy, please contact us:</p>
             <ul>
-                <li><strong>GitHub:</strong> <a href='https://github.com/savargeir-byte/Nor-uljos'>github.com/savargeir-byte/Nor-uljos</a></li>
+                <li><strong>Email:</strong> <a href="mailto:support@auroravision.is">support@auroravision.is</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/savargeir-byte/Nor-uljos" target="_blank">github.com/savargeir-byte/Nor-uljos</a></li>
+                <li><strong>Privacy Policy Repository:</strong> <a href="https://github.com/savargeir-byte/Privacy-Policy" target="_blank">github.com/savargeir-byte/Privacy-Policy</a></li>
             </ul>
         </div>
-        <hr style='margin: 40px 0; border: none; border-top: 1px solid #ddd;'>
-        <p style='text-align: center; color: #7f8c8d; font-size: 14px;'> Aurora Vision - Your Northern Lights Companion<br>Made with  in Iceland</p>
+
+        <h2>Open Source</h2>
+        <p>
+            Aurora Vision is an open-source project. You can review our code and data handling practices at:
+            <a href="https://github.com/savargeir-byte/Nor-uljos" target="_blank">https://github.com/savargeir-byte/Nor-uljos</a>
+        </p>
+
+        <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+        
+        <p style="text-align: center; color: #7f8c8d; font-size: 14px;">
+            🌌 Aurora Vision - Your Northern Lights Companion<br>
+            Made with ❄️ in Iceland
+        </p>
     </div>
 </body>
 </html>
