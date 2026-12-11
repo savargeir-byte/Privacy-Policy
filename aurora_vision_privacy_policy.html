@@ -90,7 +90,7 @@
             <li><strong>Notifications:</strong> The App uses your location to work out your notification region (for example "Iceland – North" or "Norway"). Only that region is stored with your push token (Google Firebase Cloud Messaging or Huawei Push Kit) and used to subscribe you to regional notification topics. Your coordinates are not stored for notifications.</li>
         </ul>
         <p>
-            <strong>"I See Aurora" sighting reports (only if you submit one):</strong> When you report a sighting, we store your exact location, the time, your description, any photo you add and a random app identifier on our servers. The place name is looked up with OpenStreetMap Nominatim. <strong>Your sighting, including its location on the map, is shown to other users.</strong> Sighting reports are deleted automatically after 7 days.
+            <strong>"I See Aurora" sighting reports (only if you submit one):</strong> When you report a sighting, we store your exact location, the time, your description, any photo you add and a random app identifier on our servers. The place name is looked up with OpenStreetMap Nominatim. <strong>Your sighting, including its location on the map, is shown to other users.</strong> Sighting reports and their photos, including photos from rejected or incomplete reports, are deleted automatically after 7 days (checked hourly).
         </p>
         <p>
             <strong>Analytics:</strong> Google Analytics for Firebase (and Huawei Analytics on Huawei devices) receive your general region (for example "Iceland"), not your coordinates.
@@ -203,7 +203,7 @@
         </p>
         <ul>
             <li>Local data is retained until you uninstall the App</li>
-            <li>Sighting reports are deleted automatically after 7 days</li>
+            <li>Sighting reports and their photos are deleted automatically after 7 days</li>
             <li>Clearing app data will delete all stored preferences</li>
             <li>Anonymous analytics are retained by Google for up to 14 months</li>
         </ul>
@@ -232,8 +232,8 @@
         <ul>
             <li><strong>Location data (GPS, only while you use the app):</strong> Used to show the forecast, cloud cover and viewing spots near you and to choose your notification region. Your coordinates are sent to the AuroraVision API, which rounds them to about 11 km before requesting weather and aurora data. For notifications only your region is stored, not your coordinates. See "Location Data" above for details.<br>
                 位置数据（GPS，仅在您使用应用时）：用于显示您附近的预报、云量和观测地点，并确定您的通知区域。您的坐标会发送到 AuroraVision API，API 会先将其取整到约 11 公里，再请求天气和极光数据。通知仅保存您的区域，不保存坐标。详情请参阅上文"位置数据"部分。</li>
-            <li><strong>"I See Aurora" sighting reports (only if you submit one):</strong> Your exact location, time, description and any photo are stored on our servers and shown to other users. Sighting reports are deleted automatically after 7 days.<br>
-                "I See Aurora"观测报告（仅在您提交时）：您的精确位置、时间、描述和照片会存储在我们的服务器上并向其他用户显示。观测报告会在 7 天后自动删除。</li>
+            <li><strong>"I See Aurora" sighting reports (only if you submit one):</strong> Your exact location, time, description and any photo are stored on our servers and shown to other users. Sighting reports and their photos, including photos from rejected or incomplete reports, are deleted automatically after 7 days (checked hourly).<br>
+                "I See Aurora"观测报告（仅在您提交时）：您的精确位置、时间、描述和照片会存储在我们的服务器上并向其他用户显示。观测报告及其照片（包括被拒绝或未完成报告中的照片）会在 7 天后自动删除（每小时检查一次）。</li>
             <li><strong>Device information:</strong> Model, OS version, app version for troubleshooting.<br>
                 设备信息：型号、操作系统版本、应用版本，用于故障排除。</li>
             <li><strong>Anonymous usage analytics:</strong> Which screens you visit, how often you use the app.<br>
@@ -308,8 +308,8 @@
         <ul>
             <li><strong>Local data:</strong> Retained until you uninstall the app or clear app data.<br>
                 本地数据：保留至您卸载应用或清除应用数据。</li>
-            <li><strong>Sighting reports:</strong> Deleted automatically after 7 days.<br>
-                观测报告：7 天后自动删除。</li>
+            <li><strong>Sighting reports and photos:</strong> Deleted automatically after 7 days (checked hourly).<br>
+                观测报告及照片：7 天后自动删除（每小时检查一次）。</li>
             <li><strong>Analytics data:</strong> Google Firebase retains anonymous analytics for up to 14 months.<br>
                 分析数据：Google Firebase 保留匿名分析数据最多 14 个月。</li>
         </ul>
